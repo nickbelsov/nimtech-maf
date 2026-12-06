@@ -1,0 +1,5 @@
+---
+const {product}=Astro.props;
+const money=(n)=>new Intl.NumberFormat('ru-RU').format(n)+' ₽';
+---
+<a class="product-card" href={'/catalog/'+product.slug+'/'}><div class="art" data-kind={product.category} data-seed={String(product.index%5)} aria-label={'Схематичная иллюстрация модели '+product.name}><div class="object"></div></div><div class="copy"><div class="meta">{product.category} · 3D-печать бетоном</div><h3>{product.name}</h3><strong>от {money(Math.min(...product.variants.map(v=>v.price)))}</strong></div></a>
